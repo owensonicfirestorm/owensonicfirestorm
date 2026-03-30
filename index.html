@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>OwenSonic Infinity</title>
+  <style>
+    body {
+      margin: 0; padding: 0; background: #000; color: #00ffff; font-family: 'Courier New', monospace;
+      overflow-x: hidden;
+    }
+    header {
+      text-align: center; padding: 20px 0; position: relative;
+    }
+    .globe-container {
+      position: absolute; top: 10px; left: 10%; width: 80px; height: 80px; overflow: hidden;
+    }
+    .globe {
+      width: 100%; height: 100%; border-radius: 50%; background: url('https://minireview.io/common/uploads/cache/review/1-900-506-3cbde889806b3bd71574325ba90f8b99.webp') center/cover; /* Missile Command style */
+      animation: spin 20s linear infinite, pulse 2s ease-in-out infinite;
+    }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes pulse { 0%,100% { opacity: 0.7; } 50% { opacity: 1; } }
+    h1 {
+      font-size: 4rem; margin: 0; text-shadow: 0 0 20px #00ffff, 0 0 40px #00ffff;
+      letter-spacing: 5px; color: #00ffff; /* crystal blue */
+    }
+    .nav-tabs {
+      display: flex; justify-content: center; gap: 30px; margin: 20px 0;
+    }
+    .nav-btn {
+      padding: 12px 24px; background: rgba(0,255,255,0.1); border: 2px solid #00ffff;
+      color: #00ffff; font-size: 1.2rem; cursor: pointer; transition: all 0.3s;
+    }
+    .nav-btn:hover { background: #00ffff; color: #000; box-shadow: 0 0 15px #00ffff; }
+    .main-grid {
+      display: grid; grid-template-columns: 1fr 3fr 1fr; gap: 40px; padding: 40px; max-width: 1400px; margin: auto;
+    }
+    .sidebar {
+      display: flex; flex-direction: column; gap: 20px; align-items: center;
+    }
+    .gear-icon { width: 80px; height: 80px; background: #00ffff; border-radius: 50%; opacity: 0.6; }
+    .video-box, .daisy-box {
+      width: 160px; height: 160px; /* 2.5in ≈ 160px at 64dpi */
+      border: 3px solid #00ffff; box-shadow: 0 0 20px #00ffff;
+      background: #111; overflow: hidden; position: relative;
+    }
+    .video-box::after, .daisy-box::after {
+      content: ''; position: absolute; inset: 0; background: url('https://thumbs.dreamstime.com/b/d-render-red-blue-wavy-neon-lines-electronic-music-virtual-equalizer-sound-wave-visualization-ultraviolet-light-abstract-144229142.jpg') center/cover;
+      opacity: 0.4; pointer-events: none; animation: pulse 4s infinite;
+    }
+    .daisy-box { border-color: #00ffff; }
+    .daisy-box::before {
+      content: ''; position: absolute; inset: -10px; border: 4px solid #00ffff; border-radius: 20px;
+      animation: glow 3s ease-in-out infinite;
+    }
+    @keyframes glow { 0%,100% { opacity: 0.5; } 50% { opacity: 1; } }
+    .api-chat {
+      margin-top: 40px; padding: 20px; background: rgba(0,255,255,0.05); border: 1px solid #00ffff;
+      color: #00ffff; text-align: center;
+    }
+    footer {
+      text-align: center; padding: 40px; font-size: 0.9rem; color: #00ffff; border-top: 1px solid #00ffff;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="globe-container" style="left:10%;"><div class="globe"></div></div>
+  <div class="globe-container" style="right:10%;"><div class="globe"></div></div>
+  <h1>OwenSonic Infinity</h1>
+</header>
+
+<div class="nav-tabs">
+  <button class="nav-btn" onclick="alert('Products loading...')">Products</button>
+  <button class="nav-btn" onclick="alert('Current Projects')">Current Projects</button>
+  <button class="nav-btn" onclick="alert('R&D Queue')">Research & Development</button>
+</div>
+
+<div class="main-grid">
+  <div class="sidebar">
+    <!-- Gear / Hoodie logos - swap src later -->
+    <div class="gear-icon"></div>
+    <div class="gear-icon"></div>
+    <div class="gear-icon"></div>
+  </div>
+
+  <div style="text-align:center;">
+    <div style="display:flex; justify-content:center; gap:60px; margin-bottom:40px;">
+      <!-- Left plasma vid thumbnail -->
+      <a href="https://youtu.be/nVP-o7j7UQs?si=6yz7ryFJNcz1Bj7r" target="_blank">
+        <div class="video-box">
+          <!-- Placeholder thumbnail - replace with actual -->
+          <img src="https://images.steamusercontent.com/ugc/2521534717678844615/1B55FBC30D921A0A1033E0F28E468CA6F7D2E185/" alt="Plasma Spark" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+      </a>
+
+      <!-- Daisy center - placeholder -->
+      <div class="daisy-box">
+        <!-- Your Daisy pic goes here -->
+        <img src="PLACEHOLDER_DAISY_IMAGE_URL" alt="Daisy AI" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+
+      <!-- Right plasma vid -->
+      <a href="https://youtu.be/Un0JNNwLyuQ?si=O-cMifXJdsQW7BxK" target="_blank">
+        <div class="video-box">
+          <img src="https://images.steamusercontent.com/ugc/2521534717678844615/1B55FBC30D921A0A1033E0F28E468CA6F7D2E185/" alt="M-Bike Spark" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+      </a>
+    </div>
+
+    <!-- Daisy AI chat placeholder - hook API here -->
+    <div class="api-chat">
+      <p>Daisy: "Hey boss—welcome to OwenSonic. I'm your mechanic-AI. Want products? Current builds? R&D dirt? Click anywhere or say it—I'll drag you there. Tools ready."</p>
+      <!-- API integration spot -->
+      <script>
+        // Placeholder: Replace with OpenAI/ChatGPT API call
+        const API_KEY = "YOUR_OPENAI_API_KEY_HERE"; // <-- PUT KEY HERE
+        // Example: fetch('https://api.openai.com/v1/chat/completions', { headers: { Authorization: `Bearer ${API_KEY}` } })
+        // Daisy speaks/navigates via JS + DOM manipulation once hooked
+      </script>
+      <input type="text" placeholder="Talk to Daisy..." style="width:80%;padding:10px;background:#111;color:#00ffff;border:1px solid #00ffff;">
+    </div>
+  </div>
+
+  <div class="sidebar">
+    <!-- Mirror gear icons -->
+    <div class="gear-icon"></div>
+    <div class="gear-icon"></div>
+    <div class="gear-icon"></div>
+  </div>
+</div>
+
+<footer>
+  <p>Douglas Owens Jr. • Elyria, Ohio 44035 • 440-281-6270</p>
+  <p>OwensSonicInfinity@gmail.com • © 2026 Owensonic Infinity • All Rights Reserved • All Trademarks Protected</p>
+</footer>
+
+</body>
+</html>
